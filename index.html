@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sakuku - Pencatatan Uang Harian</title>
+  <!-- Menghubungkan file CSS eksternal -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Bagian Header Aplikasi -->
+  <header class="header">
+    <div class="container">
+      <h1>Sakuku</h1>
+      <p>Catatan Keuangan Harian Mahasiswa</p>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="container">
+    
+    <!-- Bagian Ringkasan Saldo (Pemasukan, Pengeluaran, Sisa Saldo) -->
+    <section class="summary-grid" aria-label="Ringkasan Keuangan">
+      <div class="card summary-card income">
+        <h2>Total Pemasukan</h2>
+        <p id="total-pemasukan" class="amount">Rp 0</p>
+      </div>
+      <div class="card summary-card expense">
+        <h2>Total Pengeluaran</h2>
+        <p id="total-pengeluaran" class="amount">Rp 0</p>
+      </div>
+      <div class="card summary-card balance">
+        <h2>Sisa Saldo</h2>
+        <p id="sisa-saldo" class="amount">Rp 0</p>
+      </div>
+    </section>
+
+    <!-- Tata Letak Utama: Formulir di Kiri, Riwayat di Kanan pada layar lebar -->
+    <div class="main-layout">
+      
+      <!-- Bagian Formulir Tambah Transaksi -->
+      <section class="card form-section" aria-labelledby="form-heading">
+        <h2 id="form-heading">Tambah Transaksi</h2>
+        <form id="transaction-form">
+          <div class="form-group">
+            <label for="keterangan">Keterangan</label>
+            <input type="text" id="keterangan" placeholder="Contoh: Makan siang, Uang saku" required>
+          </div>
+
+          <div class="form-group">
+            <label for="nominal">Nominal (Rp)</label>
+            <input type="number" id="nominal" placeholder="Contoh: 15000" min="1" required>
+          </div>
+
+          <div class="form-group">
+            <label for="jenis">Jenis Transaksi</label>
+            <select id="jenis" required>
+              <option value="pengeluaran">Pengeluaran</option>
+              <option value="pemasukan">Pemasukan</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="tanggal">Tanggal</label>
+            <input type="date" id="tanggal" required>
+          </div>
+
+          <button type="submit" class="btn-primary">Simpan Transaksi</button>
+        </form>
+      </section>
+
+      <!-- Bagian Tabel Riwayat Transaksi -->
+      <section class="card history-section" aria-labelledby="history-heading">
+        <h2 id="history-heading">Riwayat Transaksi</h2>
+        <div class="table-responsive">
+          <table id="transaction-table">
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Keterangan</th>
+                <th>Jenis</th>
+                <th>Nominal</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="transaction-list">
+              <!-- Baris transaksi akan ditambahkan secara dinamis lewat JavaScript -->
+            </tbody>
+          </table>
+          <!-- Pesan jika data masih kosong -->
+          <p id="empty-message" class="empty-state">Belum ada transaksi yang dicatat.</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Menghubungkan file JavaScript eksternal -->
+  <script src="script.js"></script>
+</body>
+</html>
